@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Interactive bilingual science lessons designed for Grade 5 pupils at Chulalongkorn University Demonstration Elementary School. By Vidal Dias.">
+<title>E For All — The Earth · Vidal Dias</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Trebuchet MS', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: #FDF6E3;
+    color: #1D3557;
+    line-height: 1.6;
+    min-height: 100vh;
+  }
+  header {
+    background: linear-gradient(135deg, #0E7C7B 0%, #2A9D8F 100%);
+    color: white;
+    padding: 3.5rem 1.5rem 4rem;
+    text-align: center;
+  }
+  header h1 {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: clamp(2rem, 5vw, 3.6rem);
+    margin-bottom: 0.5rem;
+  }
+  header .sub {
+    font-size: clamp(1rem, 2.2vw, 1.35rem);
+    color: #F4D35E;
+    margin-bottom: 1.2rem;
+  }
+  header .byline {
+    font-size: 1.05rem;
+    opacity: 0.95;
+  }
+  header .byline a { color: #FDF6E3; text-decoration: underline; }
+  main {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 2.5rem 1.5rem 4rem;
+  }
+  .intro {
+    background: white;
+    border-left: 6px solid #E76F51;
+    padding: 1.6rem 1.8rem;
+    border-radius: 10px;
+    margin-bottom: 2.8rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .intro h2 {
+    font-family: 'Comic Sans MS', cursive;
+    color: #0E7C7B;
+    font-size: 1.6rem;
+    margin-bottom: 0.5rem;
+  }
+  .intro p { font-size: 1.05rem; margin-bottom: 0.7rem; }
+  .intro p:last-child { margin-bottom: 0; }
+  .pillars {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1.2rem 0 0.2rem;
+  }
+  .pillar {
+    background: #A8DADC;
+    border-radius: 8px;
+    padding: 0.9rem 1rem;
+  }
+  .pillar strong {
+    display: block;
+    color: #0E7C7B;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.05rem;
+    margin-bottom: 0.2rem;
+  }
+  .pillar span { font-size: 0.95rem; }
+  h2.section {
+    font-family: 'Comic Sans MS', cursive;
+    color: #0E7C7B;
+    font-size: 1.85rem;
+    margin-bottom: 1.2rem;
+    border-bottom: 3px solid #E76F51;
+    padding-bottom: 0.4rem;
+  }
+  .lessons {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 1.6rem;
+    margin-bottom: 2.5rem;
+  }
+  .lesson-card {
+    background: white;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    text-decoration: none;
+    color: inherit;
+    border: 2px solid transparent;
+  }
+  .lesson-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 20px rgba(14, 124, 123, 0.2);
+    border-color: #2A9D8F;
+  }
+  .lesson-header {
+    padding: 1.4rem 1.5rem;
+    color: white;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+  }
+  .lesson-header.bivalves { background: #0E7C7B; }
+  .lesson-header.gastropods { background: #E76F51; }
+  .lesson-header.cephalopods { background: #1D3557; }
+  .lesson-emoji {
+    font-size: 3rem;
+    line-height: 1;
+  }
+  .lesson-title {
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.4rem;
+    line-height: 1.2;
+  }
+  .lesson-th {
+    font-size: 0.92rem;
+    opacity: 0.9;
+    margin-top: 0.2rem;
+  }
+  .lesson-body {
+    padding: 1.1rem 1.5rem 1.4rem;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  .lesson-desc {
+    font-size: 0.98rem;
+    margin-bottom: 0.9rem;
+    flex: 1;
+  }
+  .lesson-features {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-bottom: 0.9rem;
+  }
+  .feature-tag {
+    background: #F4D35E;
+    color: #1D3557;
+    padding: 0.22rem 0.65rem;
+    border-radius: 14px;
+    font-size: 0.8rem;
+    font-weight: bold;
+  }
+  .lesson-open {
+    color: #E76F51;
+    font-weight: bold;
+    font-size: 0.95rem;
+  }
+  .coming-soon {
+    background: #F4D35E;
+    border-radius: 10px;
+    padding: 1.2rem 1.5rem;
+    text-align: center;
+    color: #1D3557;
+    margin-bottom: 2.5rem;
+  }
+  .coming-soon strong { color: #C04A20; }
+  section.about {
+    background: white;
+    border-radius: 12px;
+    padding: 1.6rem 1.8rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    margin-bottom: 1.5rem;
+  }
+  section.about h3 {
+    font-family: 'Comic Sans MS', cursive;
+    color: #0E7C7B;
+    font-size: 1.3rem;
+    margin-bottom: 0.6rem;
+  }
+  section.about p { margin-bottom: 0.7rem; font-size: 0.98rem; }
+  section.about ul { padding-left: 1.5rem; margin-bottom: 0.7rem; }
+  section.about li { margin-bottom: 0.35rem; font-size: 0.98rem; }
+  footer {
+    text-align: center;
+    padding: 2rem 1.5rem 3rem;
+    color: #1D3557;
+    font-size: 0.9rem;
+    opacity: 0.75;
+  }
+  footer a { color: #0E7C7B; }
+</style>
+</head>
+<body>
+<header>
+  <h1>E For All — The Earth 🌏</h1>
+  <div class="sub">Interactive bilingual science lessons for Grade 5</div>
+  <div class="byline">by <strong>Vidal Dias</strong> · Chulalongkorn University Demonstration Elementary School</div>
+</header>
+
+<main>
+  <div class="intro">
+    <h2>What this is</h2>
+    <p>A 9-week English/Thai elective (course code <em>ค15311</em>) that helps young pupils build scientific vocabulary through hands-on observation of real specimens — corals, mollusks, arthropods, rocks, and fossils.</p>
+    <p>Each lesson is a self-contained interactive HTML page: touch or click any anatomy word to see what it <strong>is</strong> and what it <strong>does</strong>. The pattern was designed after a pupil asked me the function of the byssal notch — I realized "what it is" alone wasn't enough.</p>
+    <div class="pillars">
+      <div class="pillar"><strong>Bilingual</strong><span>Every term in English + Thai, side by side</span></div>
+      <div class="pillar"><strong>Systematic</strong><span>Kingdom → Phylum → Class taxonomy on every lesson</span></div>
+      <div class="pillar"><strong>Function-first</strong><span>Every anatomy label pairs identity with role</span></div>
+      <div class="pillar"><strong>Tactile</strong><span>Kids draw and label real specimens in a notebook</span></div>
+    </div>
+  </div>
+
+  <h2 class="section">📚 The Lessons</h2>
+  <div class="lessons">
+    <a class="lesson-card" href="lessons/Class-3-Bivalves.html">
+      <div class="lesson-header bivalves">
+        <span class="lesson-emoji">🦪</span>
+        <div>
+          <div class="lesson-title">Class 3 — Bivalves</div>
+          <div class="lesson-th">หอยสองฝา · Two-Shell Mollusks</div>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-desc">Introduces the radiated scallop. Pupils learn the taxonomy of Bivalvia, click through exterior and interior anatomy popups, and describe the specimen using new adjectives.</div>
+        <div class="lesson-features">
+          <span class="feature-tag">Taxonomy</span>
+          <span class="feature-tag">Interior + exterior</span>
+          <span class="feature-tag">Adjectives</span>
+        </div>
+        <div class="lesson-open">Open lesson →</div>
+      </div>
+    </a>
+
+    <a class="lesson-card" href="lessons/Class-4-Gastropods.html">
+      <div class="lesson-header gastropods">
+        <span class="lesson-emoji">🐌</span>
+        <div>
+          <div class="lesson-title">Class 4 — Gastropods</div>
+          <div class="lesson-th">หอยฝาเดียว · One-Shell Mollusks</div>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-desc">Explores the cone snail, conch, and cowrie. Shell anatomy interactive plus fifteen morphology shapes (Trochiform, Discoidal, Fusiform, Convolute…) that pupils use to describe their specimen.</div>
+        <div class="lesson-features">
+          <span class="feature-tag">Shell anatomy</span>
+          <span class="feature-tag">15 morphologies</span>
+          <span class="feature-tag">Deep time</span>
+        </div>
+        <div class="lesson-open">Open lesson →</div>
+      </div>
+    </a>
+
+    <a class="lesson-card" href="lessons/Class-5-Cephalopods.html">
+      <div class="lesson-header cephalopods">
+        <span class="lesson-emoji">🐙</span>
+        <div>
+          <div class="lesson-title">Class 5 — Cephalopods</div>
+          <div class="lesson-th">เซฟาโลพอด · The Head-Foot Mollusks</div>
+        </div>
+      </div>
+      <div class="lesson-body">
+        <div class="lesson-desc">Meets Nautilus, octopus, squid, and cuttlefish. Includes an interactive Nautilus shell interior, an embedded 3D ammonite fossil (Cleoniceras besairiei), and a wild-Nautilus video.</div>
+        <div class="lesson-features">
+          <span class="feature-tag">3D fossil</span>
+          <span class="feature-tag">Nautilus anatomy</span>
+          <span class="feature-tag">Pronunciation</span>
+        </div>
+        <div class="lesson-open">Open lesson →</div>
+      </div>
+    </a>
+  </div>
+
+  <div class="coming-soon">
+    <strong>More lessons in development:</strong> Corals, Horseshoe Crab, Rocks &amp; Minerals, Fossils (including a gem fossil), Outdoor Fieldwork, and the final Notebook Showcase.
+  </div>
+
+  <h2 class="section">🛠️ How it's built</h2>
+  <section class="about">
+    <p>Each lesson is a single self-contained <code>.html</code> file with base64-encoded images, inline CSS, and vanilla JS — no build step, no dependencies. That makes them trivial to deploy (Netlify, GitHub Pages, or a USB stick) and to hand off to a substitute teacher.</p>
+    <ul>
+      <li><strong>Ocean color palette</strong> for consistency across lessons (teal, coral, sand)</li>
+      <li><strong>Comic Sans MS</strong> for headings — friendly, readable for young pupils</li>
+      <li><strong>iPad-optimized</strong> touch swipe navigation with responsive layouts</li>
+      <li><strong>Click-to-reveal</strong> popups for anatomy, taxonomy, and timeline cards</li>
+      <li><strong>Embeddable media</strong> where useful — Sketchfab 3D models, YouTube video</li>
+    </ul>
+  </section>
+
+  <h2 class="section">👋 About</h2>
+  <section class="about">
+    <h3>Vidal Dias</h3>
+    <p>Grade 5 science teacher at Chulalongkorn University Demonstration Elementary School, Bangkok. Background in <strong>geology</strong> — I try to bring systematic thinking (how do we <em>classify</em>? how do we <em>describe</em>?) into every lesson.</p>
+    <p>The course goal is English vocabulary acquisition through hands-on science. Every word matters.</p>
+  </section>
+
+  <h2 class="section">📜 Credits &amp; Attribution</h2>
+  <section class="about">
+    <p>This portfolio contains lesson materials designed for educational use in a Thai elementary classroom. Third-party media used within lessons:</p>
+    <ul>
+      <li><strong>Cephalopod paleo chart</strong> and Nautilus anatomy diagrams: adapted from the <a href="https://www.digitalatlasofancientlife.org/" target="_blank" rel="noopener">Digital Atlas of Ancient Life</a>.</li>
+      <li><strong><em>Cleoniceras besairiei</em> 3D model</strong> by <a href="https://sketchfab.com/DigitalAtlasOfAncientLife" target="_blank" rel="noopener">Digital Atlas of Ancient Life</a> on Sketchfab.</li>
+      <li><strong>Nautilus video</strong> embedded from YouTube (<a href="https://youtu.be/ot7_xcdMS2k" target="_blank" rel="noopener">source</a>).</li>
+      <li><strong>Anatomy reference diagrams</strong> adapted from open scientific illustrations; specimen photographs are personal collection.</li>
+    </ul>
+    <p>All third-party materials remain the property of their respective creators. Lesson design, layout, HTML/CSS/JS implementation, and translations © Vidal Dias.</p>
+  </section>
+</main>
+
+<footer>
+  Built with love for the pupils of P.5 · <a href="https://github.com/" target="_blank" rel="noopener">GitHub</a>
+</footer>
+</body>
+</html>
